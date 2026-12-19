@@ -1,6 +1,10 @@
+import math
+import re
+
 from django.db import models
 from django.template.defaultfilters import slugify
 from django.urls import reverse
+from django.utils.html import strip_tags
 
 class Category(models.Model):
   name = models.CharField('category', max_length=50)
@@ -40,6 +44,14 @@ class Article(models.Model):
 
   def get_absolute_url(self):
     return reverse('detail', args=[self.slug])
+
+  @property
+  def read_minutes(self):
+    # 200 words a minute for English, 500 characters a minute for Japanese
+    text = strip_tags(self.content or '')
+    japanese = len(re.findall(r'[\u3040-\u30ff\u4e00-\u9fff]', text))
+    words = len(re.findall(r'[A-Za-z0-9]+', text))
+    return max(1, math.ceil(words / 200 + japanese / 500))
 
   def save(self, *args, **kwargs):
     if not self.slug:
