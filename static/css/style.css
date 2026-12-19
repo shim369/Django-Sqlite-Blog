@@ -319,7 +319,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hd .nav,.hd .hd-r{display:none}
   .menu-btn{display:block}
   .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:52px;padding-bottom:80px;gap:44px}
-  .h1{font-size:clamp(38px,10.5vw,60px);margin:20px 0 18px}
+  .h1{font-size:clamp(30px,10.5vw,60px);margin:20px 0 18px}
   .lead{font-size:14.5px}
   .stats{gap:24px}
   .f2{display:none}
@@ -364,6 +364,9 @@ main{overflow-x:clip}
    ========================================================== */
 /* article thumbnails: the name as text; names over 7 letters (--n) shrink to fit */
 @font-face{font-family:'Montserrat Subrayada';font-weight:700;font-display:swap;src:url(../fonts/montserrat-subrayada-700.woff2) format('woff2')}
+/* site name and page names share the thumbnail typeface; letter-spacing would break its underline */
+.logo,.sub,.loader text{font-family:'Montserrat Subrayada',var(--en);font-weight:700;letter-spacing:0}
+.sub{text-transform:uppercase}
 .thumb{--size:51px;display:flex;align-items:center;justify-content:center;height:100%;background:var(--base);color:var(--gray2);font-family:'Montserrat Subrayada',var(--en);font-weight:700;font-size:min(var(--size),calc(var(--size) * 7 / var(--n)));line-height:1;text-transform:uppercase;white-space:nowrap;transition:transform .9s var(--ease)}
 .card:hover .thumb{transform:scale(1.08)}
 .card.feat .thumb{--size:57px}

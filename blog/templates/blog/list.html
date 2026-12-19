@@ -19,7 +19,7 @@
 <section class="dt-hero page-hero"><div class="wrap">
 	<div class="crumb"><a href="{% url 'blog:index' %}">HOME</a><span>/</span><b>{{ category.name }}{{ tag.name }}</b></div>
 	<span class="chip"><b></b>{% if tag %}TAG{% else %}CATEGORY{% endif %}</span>
-	<h1 class="dt-title">{% if tag %}#{{ tag.name }}{% else %}{{ category.name|upper }}{% endif %}</h1>
+	<h1 class="dt-title sub">{% if tag %}#{{ tag.name }}{% else %}{{ category.name|upper }}{% endif %}</h1>
 </div></section>
 <section class="page-body"><div class="wrap"><div class="layout"><div>
 <div class="cards">{% for article in articles %}{% include './include/card.html' %}{% empty %}<p class="empty-list">No articles yet.</p>{% endfor %}</div>
