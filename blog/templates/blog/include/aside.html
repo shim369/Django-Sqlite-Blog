@@ -1,6 +1,6 @@
 <aside class="aside">
 	<div class="panel"><h4>WHAT'S NEW</h4><ul class="wn">{% for article in latest_articles %}
-		<li><a href="{% url 'blog:detail' article.slug %}">{% include './thumb.html' with lazy=True %}<div><p>{{ article.title }}</p><time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:'Y/m/d' }}</time></div></a></li>{% endfor %}
+		<li><a href="{% url 'blog:detail' article.slug %}">{% include './thumb.html' %}<div><p>{{ article.title }}</p><time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:'Y/m/d' }}</time></div></a></li>{% endfor %}
 	</ul></div>
 	<div class="panel"><h4>CATEGORY</h4><div class="cats">
 		<a class="all" href="{% url 'blog:index' %}#blog">ALL POSTS<span>{{ article_total }}</span></a>

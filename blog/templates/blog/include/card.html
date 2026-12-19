@@ -1,4 +1,4 @@
 <a class="card" href="{% url 'blog:detail' article.slug %}" data-cat="{{ article.category.name }}">
-	<div class="th">{% include './thumb.html' with lazy=True %}<span class="cat">{{ article.category.name }}</span></div>
+	<div class="th">{% include './thumb.html' with fit='slice' %}<span class="cat">{{ article.category.name }}</span></div>
 	<div class="bd"><h3>{{ article.title|truncatechars:86 }}</h3><div class="meta"><time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:'Y/m/d' }}</time><span>· {{ article.read_minutes }} min read</span><span class="arr">→</span></div></div>
 </a>

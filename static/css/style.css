@@ -164,8 +164,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card{background:var(--gray2);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 34px -18px rgba(22,23,25,.35);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .card:hover{transform:translateY(-6px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 44px -22px rgba(22,23,25,.5)}
 .card .th{position:relative;height:170px;overflow:hidden;background:var(--base)}
-.card .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
-.card:hover .th img{transform:scale(1.08)}
 .cat{position:absolute;left:14px;top:14px;font-family:var(--en);font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--gray2);background:rgba(78,59,47,.92);padding:6px 11px;border-radius:999px}
 .card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:17px;line-height:1.5;font-weight:600;margin-bottom:18px}
@@ -174,7 +172,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card:hover .arr{transform:rotate(-45deg);background:var(--brown)}
 .feat{display:grid;grid-template-columns:1.25fr 1fr;margin-bottom:28px}
 .feat .th{height:auto;min-height:300px}
-.feat .th img{object-fit:contain;padding:0 24px}
 .feat .bd{padding:34px 34px 30px}
 .feat .new{font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--brown-l);margin-bottom:14px}
 .feat h3{font-size:26px;line-height:1.4;font-weight:700;margin-bottom:14px}
@@ -195,8 +192,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .panel h4::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--brown-l)}
 .wn li a{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(22,23,25,.08)}
 .wn li:first-child a{border-top:0;padding-top:0}
-.wn img{width:76px;height:54px;object-fit:contain;background:var(--base);border-radius:10px;flex:none;transition:transform .5s var(--ease)}
-.wn a:hover img{transform:scale(1.06)}
 .wn p{font-size:13px;line-height:1.45;font-weight:500;color:var(--base2);transition:color .3s}
 .wn a:hover p{color:var(--brown)}
 .wn time{display:block;font-size:11.5px;color:#6a6a70;margin-top:4px;font-family:var(--en)}
@@ -367,8 +362,15 @@ main{overflow-x:clip}
 /* ==========================================================
    Site additions: parts of the blog the design does not cover
    ========================================================== */
-.card picture,.wn picture{display:contents}
-picture source{display:none}
+/* article thumbnails are text, sized like the 868x400 images they replace */
+@font-face{font-family:'Montserrat Subrayada';font-weight:700;font-display:swap;src:url(../fonts/montserrat-subrayada-700.woff2) format('woff2')}
+.thumb{display:block;background:var(--base)}
+.thumb text{font-family:'Montserrat Subrayada',var(--en);font-weight:700;font-size:min(120px,calc(840px / var(--n)));fill:var(--gray2)}
+.card .thumb{width:100%;height:100%;transition:transform .9s var(--ease)}
+.card:hover .thumb{transform:scale(1.08)}
+.card.feat .thumb{padding:0 24px}
+.wn .thumb{width:76px;height:54px;border-radius:10px;flex:none;transition:transform .5s var(--ease)}
+.wn a:hover .thumb{transform:scale(1.06)}
 .menu-open .hd{z-index:70}
 .pager{flex-wrap:wrap}
 .nav a,.sp-menu a.big,.cat,.chip,.crumb,.tabs button,.cats a,.ft nav a{text-transform:uppercase}

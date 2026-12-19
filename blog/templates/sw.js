@@ -3,6 +3,7 @@ const urlsToCache = [
 	'/static/fonts/montserrat-600.woff2',
 	'/static/fonts/montserrat-700.woff2',
 	'/static/fonts/montserrat-800.woff2',
+	'/static/fonts/montserrat-subrayada-700.woff2',
 	'/static/fonts/inter-400.woff2',
 	'/static/fonts/inter-600.woff2',
 	'/static/fonts/inter-700.woff2',
