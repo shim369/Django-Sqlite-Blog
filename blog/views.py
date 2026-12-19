@@ -1,3 +1,5 @@
+import os
+
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.shortcuts import render,get_object_or_404
 from blog.models import Category, Article, Tag
@@ -54,7 +56,7 @@ def tag(request, tag):
 def detail(request, slug):
 	article = get_object_or_404(Article, slug=slug)
 
-	excel_file_path = '/home/sohtani/mysite/static/excel/weight.xlsx'
+	excel_file_path = settings.BASE_DIR / 'static' / 'excel' / 'weight.xlsx'
 	workbook = pd.ExcelFile(excel_file_path)
 	worksheet = workbook.parse('weight')
 
@@ -84,7 +86,8 @@ def detail(request, slug):
 
 		plt.grid(True)
 		plt.tight_layout()
-		plt.savefig('/home/sohtani/mysite/media/weight.png')
+		os.makedirs(settings.MEDIA_ROOT, exist_ok=True)
+		plt.savefig(os.path.join(settings.MEDIA_ROOT, 'weight.png'))
 
 	if article.slug == "fitness":
 		if article_updated_at > weight_png_date:

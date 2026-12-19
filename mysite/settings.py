@@ -27,7 +27,7 @@ SECRET_KEY = os.environ['SECRET_KEY']
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['sohtani.pythonanywhere.com']
+ALLOWED_HOSTS = ['sohtani.pythonanywhere.com', 'localhost', '127.0.0.1']
 
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_HOST_USER = 'ohtani.shimpei@gmail.com'
