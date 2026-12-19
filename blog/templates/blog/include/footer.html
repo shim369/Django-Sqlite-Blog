@@ -1,0 +1,5 @@
+<footer class="ft"><div class="wrap">
+	<a class="logo" href="{% url 'blog:index' %}">TECH BLOG</a>
+	<span class="cp">© {% now 'Y' %} TECH BLOG</span>
+	<nav>{% for c in category_list %}<a href="{% url 'blog:category' c %}">{{ c.name }}</a>{% endfor %}<a href="{% url 'blog:contact_form' %}">CONTACT</a><a href="{% url 'sitemap' %}">SITEMAP</a></nav>
+</div></footer>

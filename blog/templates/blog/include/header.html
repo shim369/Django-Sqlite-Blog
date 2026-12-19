@@ -1,0 +1,20 @@
+<header class="hd"><div class="wrap">
+	<a class="logo" href="{% url 'blog:index' %}">TECH BLOG</a>
+	<nav class="nav"><span class="pill"></span>
+		<a href="{% url 'blog:index' %}"{% if request.resolver_match.url_name == 'index' %} class="on"{% endif %}>HOME</a>
+		{% for c in category_list %}<a href="{% url 'blog:category' c %}"{% if c == category or c == article.category %} class="on"{% endif %}>{{ c.name }}</a>
+		{% endfor %}<a href="{% url 'blog:contact_form' %}"{% if request.resolver_match.url_name == 'contact_form' %} class="on"{% endif %}>CONTACT</a>
+	</nav>
+	<div class="hd-r"><button class="search-btn" data-search aria-label="Search articles">{% include './icon.html' with name='search' class='sic' %}<span class="lbl">Search articles</span><kbd>⌘K</kbd></button></div>
+	<button class="menu-btn" aria-label="Menu" aria-expanded="false"><i></i></button>
+</div></header>
+<nav class="sp-menu" aria-label="Mobile">
+	<a class="big" href="{% url 'blog:index' %}">HOME</a>
+	{% for c in category_list %}<a class="big" href="{% url 'blog:category' c %}">{{ c.name }}</a>
+	{% endfor %}<a class="big" href="{% url 'blog:contact_form' %}">CONTACT</a>
+	<div class="soc">
+		<button class="ic" data-search aria-label="Search">{% include './icon.html' with name='search' %}</button>
+		<a class="ic" href="{% url 'blog:contact_form' %}" aria-label="Contact">{% include './icon.html' with name='mail' %}</a>
+		<a class="ic" href="https://github.com/shim369" target="_blank" rel="noopener" aria-label="GitHub">{% include './icon.html' with name='github' %}</a>
+	</div>
+</nav>

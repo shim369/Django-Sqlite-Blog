@@ -1,0 +1,6 @@
+{% if page_obj.paginator.num_pages > 1 %}<nav class="pager" aria-label="Pagination">
+	{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}{{ anchor }}" aria-label="Previous page">←</a>{% endif %}
+	{% for num in page_obj.paginator.page_range %}<a href="?page={{ num }}{{ anchor }}"{% if page_obj.number == num %} class="on" aria-current="page"{% endif %}>{{ num }}</a>
+	{% endfor %}
+	{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}{{ anchor }}" aria-label="Next page">→</a>{% endif %}
+</nav>{% endif %}

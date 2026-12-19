@@ -1,11 +1,6 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en">
-<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, minimum-scale=1">
-<link rel="stylesheet" href="/static/css/index.css?{% now 'U' %}">
-<title>{% if category %}{{ category.slug }}{% endif %}{% if tag %}{{ tag.slug }}{% endif %} | TECH BLOG</title>
-<meta property="og:title" content="TECH BLOG">
+{% extends './base.html' %}
+{% block title %}{{ category.slug }}{{ tag.slug }} | TECH BLOG{% endblock %}
+{% block meta %}<meta property="og:title" content="TECH BLOG">
 <meta property="og:type" content="article">
 <meta property="og:description" content="TECH BLOG is a blog that publishes web development and a part of life.In web development, Python, Django, Figma are the main categories.">
 <meta property="og:image" content="https://sohtani.pythonanywhere.com/media/{% if category %}{{ category.name }}{% endif %}{% if tag %}{{ tag.name }}{% endif %}.jpg">
@@ -19,71 +14,18 @@
 <meta name="twitter:image" content="https://sohtani.pythonanywhere.com/media/og-image.png">
 <meta name="twitter:url" content="https://sohtani.pythonanywhere.com/">
 <meta name="description" content="{% if category %}{{ category.name }}{% endif %} | TECH BLOG is a blog that publishes web development and a part of life.In web development, Python, Django, Figma are the main categories.">
-<meta name="theme-color" content="#161719">
-<link rel="preconnect" href="https://www.googletagmanager.com">
-<link rel="dns-prefetch" href="https://www.googletagmanager.com">
-<link rel="apple-touch-icon" href="/media/icon-s.png">
-<link rel="shortcut icon" href="{% static 'images/favicon.ico' %}">
-<link rel="manifest" href="/static/json/manifest.json">
-<link rel="canonical" href="https://sohtani.pythonanywhere.com/{% if category %}category{% endif %}{% if tag %}tag{% endif %}/{% if category %}{{ category.name }}{% endif %}{% if tag %}{{ tag.name }}{% endif %}/">
-<script>
-if ('serviceWorker' in navigator) {
-	window.addEventListener('load', function() {
-		navigator.serviceWorker.register('../../sw.js').then(function() { console.log('Service Worker Registered');
-		},function(err) {
-		console.log('ServiceWorker registration failed: ', err);
-		});
-	});
-}
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-C4QW4L4G4R"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-C4QW4L4G4R');
-</script>
-</head>
-<body id="top">
-<div class="l-wrapper">
-{% include './include/l_header.html' %}
-<main class="l-main">
-    <div class="l-contents">
-      <div class="l-container">
-        <p class="l-contents__title">{% if category %}{{ category.name }}{% endif %}{% if tag %}{{ tag.name }}{% endif %}</p>
-        <div class="l-container__inner">
-        <article class="l-article u-bg-none">
-			{% include './include/c_card.html' %}
-			{% include './include/c_pagination.html' %}
-        </article>
-        {% include './include/l_aside.html' %}
-      </div>
-
-		<ol class="c-breadcrumbs">
-			<li class="c-breadcrumbs__item">
-				<a href="{% url 'blog:index' %}" title="home">
-					<i class="icon-home3"></i>
-				</a>
-			</li>
-			{% if category %}
-			<li class="c-breadcrumbs__item">
-			{{ category.name }}
-			</li>
-			{% endif %}
-			{% if tag %}
-			<li class="c-breadcrumbs__item">
-			{{ tag.name }}
-			</li>
-			{% endif %}
-		</ol>
-      </div>
-    </div>
-    {% include './include/l_author.html' %}
-</main>
-{% include './include/l_footer.html' %}
+<link rel="canonical" href="https://sohtani.pythonanywhere.com/{% if category %}category{% endif %}{% if tag %}tag{% endif %}/{% if category %}{{ category.name }}{% endif %}{% if tag %}{{ tag.name }}{% endif %}/">{% endblock %}
+{% block main %}
+<section class="dt-hero page-hero"><div class="wrap">
+	<div class="crumb"><a href="{% url 'blog:index' %}">HOME</a><span>/</span><b>{{ category.name }}{{ tag.name }}</b></div>
+	<span class="chip"><b></b>{% if tag %}TAG{% else %}CATEGORY{% endif %}</span>
+	<h1 class="dt-title">{% if tag %}#{{ tag.name }}{% else %}{{ category.name|upper }}{% endif %}</h1>
+</div></section>
+<section class="page-body"><div class="wrap"><div class="layout"><div>
+<div class="cards">{% for article in articles %}{% include './include/card.html' %}{% empty %}<p class="empty-list">No articles yet.</p>{% endfor %}</div>
+{% include './include/pagination.html' %}
 </div>
-<script defer src="/static/js/main.js?{% now 'U' %}"></script>
-<script type="application/ld+json">[{"@context": "https://schema.org","@type": "SiteNavigationElement","hasPart": [{"@type": "WebPage","name": "HOME","url": "https://sohtani.pythonanywhere.com/"},{"@type": "CollectionPage","name": "PYTHON","url": "https://sohtani.pythonanywhere.com/category/python/"},{"@type": "CollectionPage","name": "TOOL","url": "https://sohtani.pythonanywhere.com/category/tool/"},{"@type": "WebPage","name": "FITNESS","url": "https://sohtani.pythonanywhere.com/fitness/"},{"@type": "ContactPage","name": "CONTACT","url": "https://sohtani.pythonanywhere.com/contact/"},{"@type": "WebPage","name": "GitHub","url": "https://github.com/shim369"}]}]</script>
-</body>
-</html>
+{% include './include/aside.html' %}
+</div></div></section>
+{% include './include/author.html' %}
+{% endblock %}

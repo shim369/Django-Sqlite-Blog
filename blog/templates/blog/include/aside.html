@@ -1,0 +1,18 @@
+<aside class="aside">
+	<div class="panel"><h4>WHAT'S NEW</h4><ul class="wn">{% for article in latest_articles %}
+		<li><a href="{% url 'blog:detail' article.slug %}">{% include './thumb.html' with lazy=True %}<div><p>{{ article.title }}</p><time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:'Y/m/d' }}</time></div></a></li>{% endfor %}
+	</ul></div>
+	<div class="panel"><h4>CATEGORY</h4><div class="cats">
+		<a class="all" href="{% url 'blog:index' %}#blog">ALL POSTS<span>{{ article_total }}</span></a>
+		{% for c in category_list %}<a href="{% url 'blog:category' c %}">{{ c.name }}<span>{{ c.article_count }}</span></a>
+		{% endfor %}
+	</div></div>
+	<div class="panel"><h4>TAG</h4><div class="tagc">{% for t in tag_list %}
+		<a href="{% url 'blog:tag' t %}"{% if t == tag %} class="hot"{% endif %}>{{ t.name }}</a>{% endfor %}
+	</div></div>
+	<div class="panel donate"><h4>SUPPORT</h4>
+		<p>If you find my Python tools or tutorials helpful, consider supporting me with Bitcoin!</p>
+		<button type="button" class="c-button">Copy BTC Address</button>
+		<div class="addr">bc1quafuwcac59e7d93kpnjcwx638qx5svq4pkvrc3</div>
+	</div>
+</aside>

@@ -1,11 +1,7 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en">
-<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
-<link rel="stylesheet" href="/static/css/detail.css?{% now 'U' %}">
-<title>{{ article.title }}</title>
-<meta property="og:title" content="{{ article.title }}">
+{% extends './base.html' %}
+{% load static %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block meta %}<meta property="og:title" content="{{ article.title }}">
 <meta property="og:type" content="article">
 <meta property="og:description" content="{{ article.description }}">
 <meta property="og:image" content="https://sohtani.pythonanywhere.com/media/{{ article.thumbnail_image_name }}.jpg">
@@ -20,62 +16,26 @@
 <meta name="twitter:url" content="https://sohtani.pythonanywhere.com{% url 'blog:detail' article.slug %}">
 <meta name="description" content="{{ article.description }}">
 <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="theme-color" content="#161719">
-<link rel="preconnect" href="https://www.googletagmanager.com">
-<link rel="dns-prefetch" href="https://www.googletagmanager.com">
-<link rel="canonical" href="https://sohtani.pythonanywhere.com{% url 'blog:detail' article.slug %}">
-<link rel="apple-touch-icon" href="/media/icon-s.png">
-<link rel="shortcut icon" href="{% static 'images/favicon.ico' %}">
-<link rel="manifest" href="/static/json/manifest.json">
-<script>
-if ('serviceWorker' in navigator) {
-	window.addEventListener('load', function() {
-		navigator.serviceWorker.register('../sw.js').then(function() { console.log('Service Worker Registered');
-		},function(err) {
-		console.log('ServiceWorker registration failed: ', err);
-		});
-	});
-}
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-C4QW4L4G4R"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-C4QW4L4G4R');
-</script>
-</head>
-<body id="top">
-<div class="l-wrapper">
-{% include './include/l_header.html' %}
-<main class="l-main">
-    <div class="l-contents">
-    <div class="l-container">
-    <p class="l-contents__title">BLOG</p>
-    <div class="l-container__inner">
-    <article class="l-article">
-		<div class="p-article">
-          <div class="p-article__head">
-            <p class="p-article__category"><a href="{% url 'blog:category' article.category %}">{{ article.category }}</a></p>
-            <h1 class="p-article__title">{{ article.title }}</h1>
-            <p class="p-article__date">
-                <time class="p-article__time" datetime="{{ article.created_at|date:"Y-m-d" }}">
-                    <i class="icon-clock2"></i>{{ article.created_at|date:"Y/m/d" }}
-                </time>
-                <time class="p-article__time" datetime="{{ latest_date|date:"Y-m-d" }}">
-                    <i class="icon-spinner11"></i>{{ latest_date|date:"Y/m/d" }}
-                </time>
-            </p>
-          </div>
-          <figure class="p-article__thumbnail">
-              <picture>
-                <source srcset="/media/{{ article.thumbnail_image_name }}.webp?{% now 'U' %}" type="image/webp" width="868" height="400">
-                <img src="/media/{{ article.thumbnail_image_name }}.jpg?{% now 'U' %}" width="868" height="400" alt="{{ article.category.name }}">
-              </picture>
-          </figure>
-          <div class="p-article__body">
-            {% if article.slug == "fitness" %}
+<link rel="canonical" href="https://sohtani.pythonanywhere.com{% url 'blog:detail' article.slug %}">{% endblock %}
+{% block before %}<div class="progress"></div>{% endblock %}
+{% block main %}
+<section class="dt-hero"><div class="wrap">
+	<div class="crumb"><a href="{% url 'blog:index' %}">HOME</a><span>/</span><a href="{% url 'blog:category' article.category %}">{{ article.category.name }}</a><span>/</span><b>ARTICLE</b></div>
+	<span class="chip"><b></b>{{ article.category.name }}</span>
+	<h1 class="dt-title">{{ article.title }}</h1>
+	<div class="dt-meta"><span class="who"><img src="{% static 'images/author.webp' %}" alt="">S Ohtani</span><span>Published <time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:'Y/m/d' }}</time></span><span>Updated <time datetime="{{ latest_date|date:'Y-m-d' }}">{{ latest_date|date:'Y/m/d' }}</time></span><span>{{ article.read_minutes }} min read</span></div>
+</div></section>
+<section class="dt-body"><div class="wrap"><div class="dt-grid">
+<div><div class="toc"><h6>CONTENTS</h6><ul></ul>
+	<div class="share">
+		<a href="https://x.com/intent/post?url={{ share_url|urlencode:'' }}&amp;text={{ article.title|urlencode:'' }}" target="_blank" rel="noopener" aria-label="Share on X">{% include './include/icon.html' with name='x' %}</a>
+		<a href="https://github.com/shim369" target="_blank" rel="noopener" aria-label="GitHub">{% include './include/icon.html' with name='github' %}</a>
+		<a href="{% url 'blog:contact_form' %}" aria-label="Mail">{% include './include/icon.html' with name='mail' %}</a>
+	</div></div></div>
+<div>
+<article class="article">
+<div class="article-body">
+{% if article.slug == "fitness" %}
               <h2>BMI（Body Mass Index） by WHO</h2>
               <p>Compare BMI results with the BMI table for adults published by WHO.</p>
               <p>It is used for both men and women, age 20 or older.</p>
@@ -149,39 +109,18 @@ gtag('config', 'G-C4QW4L4G4R');
                     </table>
                   </div>
             {% endif %}
-            {% autoescape off %}
-            <div>{{ article.content | safe }}</div>
-            {% endautoescape %}
-          </div>
-		</div>
-    </article>
-    {% include './include/l_aside.html' %}
-    </div>
-    <ol class="c-breadcrumbs">
-		<li class="c-breadcrumbs__item">
-			<a href="{% url 'blog:index' %}" title="home">
-				<i class="icon-home3"></i>
-			</a>
-		</li>
-		<li class="c-breadcrumbs__item">
-			<a href="{% url 'blog:category' article.category %}">
-				{{ article.category.name }}
-			</a>
-		</li>
-		<li class="c-breadcrumbs__item">
-			{{ article.title }}
-		</li>
-    </ol>
-    </div>
-    </div>
-    {% include './include/l_author.html' %}
-</main>
-{% include './include/l_footer.html' %}
+{{ article.content|default:''|safe }}
 </div>
-<script defer src="/static/js/main.js?{% now 'U' %}"></script>
-<script defer src="/static/js/bmi.js?{% now 'U' %}"></script>
-<script type="application/ld+json">[{"@context": "https://schema.org","@type": "SiteNavigationElement","hasPart": [{"@type": "WebPage","name": "HOME","url": "https://sohtani.pythonanywhere.com/"},{"@type": "CollectionPage","name": "PYTHON","url": "https://sohtani.pythonanywhere.com/category/python/"},{"@type": "CollectionPage","name": "TOOL","url": "https://sohtani.pythonanywhere.com/category/tool/"},{"@type": "WebPage","name": "FITNESS","url": "https://sohtani.pythonanywhere.com/fitness/"},{"@type": "ContactPage","name": "CONTACT","url": "https://sohtani.pythonanywhere.com/contact/"},{"@type": "WebPage","name": "GitHub","url": "https://github.com/shim369"}]}]</script>
-<script type="application/ld+json">{"@context": "https://schema.org","@type": "Blog","blogPost": [{"@type": "BlogPosting","headline": "{{ article.title }}","description": "{{ article.description }}","url": "https://sohtani.pythonanywhere.com{% url 'blog:detail' article.slug %}","mainEntityOfPage": {"@type":"WebPage","@id":"https://sohtani.pythonanywhere.com{% url 'blog:detail' article.slug %}"},"datePublished": "{{ article.created_at|date:'Y-m-d' }}","dateModified": "{{ article.updated_at|date:'Y-m-d' }}","image": {"@type": "ImageObject","url": "https://sohtani.pythonanywhere.com/media/{{ article.thumbnail_image_name }}.jpg","width": "868","height": "400"},"author": {"@type": "Person","name": "S Ohtani","url": "https://github.com/shim369"},"publisher": {"@type": "Organization","name": "TECH BLOG","logo":{"@type": "ImageObject","url": "https://sohtani.pythonanywhere.com/media/logo.jpg","width": "254","height": "83"}},"articleBody": "{{ article.article_body }}"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"item": {"@id": "https://sohtani.pythonanywhere.com/","name": "home"}},{"@type": "ListItem","position": 2,"item": {"@id": "https://sohtani.pythonanywhere.com/category/{{ article.category.name }}/","name": "{{ article.category.name }}"}},{"@type": "ListItem","position": 3,"item": {"@id": "https://sohtani.pythonanywhere.com{% url 'blog:detail' article.slug %}","name": "{{ article.title }}"}}]}</script>
-</body>
-</html>
+{% with tags=article.tag.all %}{% if tags %}<div class="art-tags">{% for t in tags %}<a href="{% url 'blog:tag' t %}">#{{ t.name }}</a>{% endfor %}</div>{% endif %}{% endwith %}
+</article>
+{% if older or newer %}<div class="pn">
+	{% if older %}<a class="prev" href="{% url 'blog:detail' older.slug %}"><small>← PREV</small>{{ older.title }}</a>{% endif %}
+	{% if newer %}<a class="next" href="{% url 'blog:detail' newer.slug %}"><small>NEXT →</small>{{ newer.title }}</a>{% endif %}
+</div>{% endif %}
+</div>
+{% include './include/aside.html' %}
+</div></div></section>
+{% endblock %}
+{% block scripts %}{% if article.slug == "fitness" %}<script src="{% static 'js/bmi.js' %}"></script>{% endif %}{% endblock %}
+{% block jsonld %}<script type="application/ld+json">{"@context": "https://schema.org","@type": "Blog","blogPost": [{"@type": "BlogPosting","headline": "{{ article.title }}","description": "{{ article.description }}","url": "https://sohtani.pythonanywhere.com{% url 'blog:detail' article.slug %}","mainEntityOfPage": {"@type":"WebPage","@id":"https://sohtani.pythonanywhere.com{% url 'blog:detail' article.slug %}"},"datePublished": "{{ article.created_at|date:'Y-m-d' }}","dateModified": "{{ article.updated_at|date:'Y-m-d' }}","image": {"@type": "ImageObject","url": "https://sohtani.pythonanywhere.com/media/{{ article.thumbnail_image_name }}.jpg","width": "868","height": "400"},"author": {"@type": "Person","name": "S Ohtani","url": "https://github.com/shim369"},"publisher": {"@type": "Organization","name": "TECH BLOG","logo":{"@type": "ImageObject","url": "https://sohtani.pythonanywhere.com/media/logo.jpg","width": "254","height": "83"}},"articleBody": "{{ article.article_body }}"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"item": {"@id": "https://sohtani.pythonanywhere.com/","name": "home"}},{"@type": "ListItem","position": 2,"item": {"@id": "https://sohtani.pythonanywhere.com/category/{{ article.category.name }}/","name": "{{ article.category.name }}"}},{"@type": "ListItem","position": 3,"item": {"@id": "https://sohtani.pythonanywhere.com{% url 'blog:detail' article.slug %}","name": "{{ article.title }}"}}]}</script>{% endblock %}

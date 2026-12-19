@@ -26,26 +26,32 @@ def paginate_queryset(request, queryset, count):
   return page_obj
 
 def index(request):
-  articles = Article.objects.order_by('-id')
-  page_obj = paginate_queryset(request, articles, 6)
-  return render(request,'blog/index.html',{'articles': page_obj.object_list,'page_obj': page_obj})
+  # The latest article is the large card on page 1, so the grid starts from the second one
+  articles = Article.objects.order_by('-id').select_related('category')
+  page_obj = paginate_queryset(request, articles[1:], 6)
+  page_articles = list(page_obj.object_list)
+  return render(request, 'blog/index.html', {
+      'featured': articles.first() if page_obj.number == 1 else None,
+      'articles': page_articles,
+      'page_obj': page_obj,
+      'page_categories': [c.name for c in sorted({a.category for a in page_articles}, key=lambda c: c.id)],
+  })
 
 def category(request, category):
   category = Category.objects.get(name=category)
-  articles = Article.objects.order_by('-id').filter(category=category)
+  articles = Article.objects.order_by('-id').select_related('category').filter(category=category)
   page_obj = paginate_queryset(request, articles, 6)
   return render(request, 'blog/list.html',{'category': category, 'articles': page_obj.object_list,'page_obj': page_obj })
 
 def tag(request, tag):
   tag = Tag.objects.get(name=tag)
-  articles = Article.objects.order_by('-id').filter(tag=tag)
+  articles = Article.objects.order_by('-id').select_related('category').filter(tag=tag)
   page_obj = paginate_queryset(request, articles, 6)
   return render(request, 'blog/list.html', {'tag': tag, 'articles': page_obj.object_list,'page_obj': page_obj })
 
 
 
 def detail(request, slug):
-	entries = Article.objects.order_by('-id')[:3]
 	article = get_object_or_404(Article, slug=slug)
 
 	excel_file_path = '/home/sohtani/mysite/static/excel/weight.xlsx'
@@ -90,7 +96,9 @@ def detail(request, slug):
 
 	params = {
 		'article': article,
-		'entries': entries,
+		'older': Article.objects.filter(id__lt=article.id).order_by('-id').first(),
+		'newer': Article.objects.filter(id__gt=article.id).order_by('id').first(),
+		'share_url': request.build_absolute_uri(request.path),
 		'pngDate': pngDate,
 		'latest_date': latest_date,
 	}
@@ -99,13 +107,9 @@ def detail(request, slug):
 
 
 def complete(request):
-    entries = Article.objects.order_by('-id')[:3]
-    article = Article.objects.order_by('-id')
-    return render(request, 'blog/complete.html', {'article':article,'entries': entries})
+    return render(request, 'blog/complete.html')
 
 def contact_form(request):
-    entries = Article.objects.order_by('-id')[:3]
-    article = Article.objects.order_by('-id')
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():
@@ -123,7 +127,7 @@ def contact_form(request):
             return redirect('blog:complete')
     else:
         form = ContactForm()
-    return render(request, 'blog/contact.html', {'form': form,'article':article,'entries': entries})
+    return render(request, 'blog/contact.html', {'form': form})
 
 
 class GoogleSearchConsoleView(TemplateView):

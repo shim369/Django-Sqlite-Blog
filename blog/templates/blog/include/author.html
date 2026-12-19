@@ -1,0 +1,12 @@
+{% load static %}<section class="author" id="author"><div class="author-bg"></div><div class="wrap">
+	<div class="sec-h r"><h2 class="en">AUTHOR</h2><span class="line"></span></div>
+	<div class="au">
+		<div class="au-card"><div class="avatar"><img src="{% static 'images/author.webp' %}" width="136" height="136" alt="S Ohtani"></div><h5>S Ohtani</h5><p>WEB DEVELOPER · TOKYO</p>
+			<div class="soc">
+				<a class="ic" href="{% url 'blog:contact_form' %}" aria-label="Contact">{% include './icon.html' with name='mail' %}</a>
+				<a class="ic" href="https://github.com/shim369" target="_blank" rel="noopener" aria-label="GitHub">{% include './icon.html' with name='github' %}</a>
+			</div></div>
+		<div class="au-txt"><div class="q">Life is very short. <em>Learning web development</em> made mine more fulfilling.</div>
+Almost 10 years have passed since I started learning web development. The greatest benefit of learning it is that when you encounter difficulties, you acquire the attitude of actively searching for information to solve them on your own. Just as I learned a lot from the knowledge of my predecessors, I hope that by writing in English, this blog reaches people around the world who want to learn web development.</div>
+	</div>
+</div></section>

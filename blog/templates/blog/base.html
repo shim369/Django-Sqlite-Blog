@@ -1,0 +1,51 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}TECH BLOG{% endblock %}</title>
+{% block meta %}{% endblock %}
+<meta name="theme-color" content="#161719">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="apple-touch-icon" href="/media/icon-s.png">
+<link rel="shortcut icon" href="{% static 'images/favicon.ico' %}">
+<link rel="manifest" href="{% static 'json/manifest.json' %}">
+<link rel="preload" href="{% static 'fonts/montserrat-800.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/style.css' %}?{% now 'U' %}">
+<noscript><style>.loader{display:none}body.is-loading{overflow:auto}</style></noscript>
+</head>
+<body id="top"{% block body_attrs %}{% endblock %}>
+{% block before %}{% endblock %}
+{% include './include/header.html' %}
+<main>
+{% block main %}{% endblock %}
+</main>
+{% include './include/footer.html' %}
+<button class="to-top" aria-label="Back to top">↑</button>
+{% include './include/search.html' %}
+<script src="{% static 'js/vendor/gsap.min.js' %}"></script>
+<script src="{% static 'js/vendor/ScrollTrigger.min.js' %}"></script>
+<script src="{% static 'js/site.js' %}?{% now 'U' %}"></script>
+{% block scripts %}{% endblock %}
+<script type="application/ld+json">[{"@context": "https://schema.org","@type": "SiteNavigationElement","hasPart": [{"@type": "WebPage","name": "HOME","url": "https://sohtani.pythonanywhere.com/"},{"@type": "CollectionPage","name": "PYTHON","url": "https://sohtani.pythonanywhere.com/category/python/"},{"@type": "CollectionPage","name": "TOOL","url": "https://sohtani.pythonanywhere.com/category/tool/"},{"@type": "WebPage","name": "FITNESS","url": "https://sohtani.pythonanywhere.com/fitness/"},{"@type": "ContactPage","name": "CONTACT","url": "https://sohtani.pythonanywhere.com/contact/"},{"@type": "WebPage","name": "GitHub","url": "https://github.com/shim369"}]}]</script>
+{% block jsonld %}{% endblock %}
+<script>
+if ('serviceWorker' in navigator) {
+	window.addEventListener('load', function() {
+		navigator.serviceWorker.register('/sw.js').catch(function(err) {
+			console.log('ServiceWorker registration failed: ', err);
+		});
+	});
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C4QW4L4G4R"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-C4QW4L4G4R');
+</script>
+</body>
+</html>
