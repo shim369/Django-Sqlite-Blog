@@ -1,14 +1,16 @@
-const CACHE_NAME = 'caches-pwa';
+const CACHE_NAME = 'caches-pwa-v2';
 const urlsToCache = [
-	'/media/bg_parallax.webp',
-	'/media/1.webp',
-	'/media/2.webp',
-	'/media/logo.svg',
-	'/media/author.webp',
-	'/static/css/index.css',
-	'/static/fonts/icomoon.ttf',
-	'/static/fonts/MontserratSubrayada-Bold.ttf',
-	'/static/js/main.js'
+	'/static/fonts/montserrat-600.woff2',
+	'/static/fonts/montserrat-700.woff2',
+	'/static/fonts/montserrat-800.woff2',
+	'/static/fonts/inter-400.woff2',
+	'/static/fonts/inter-600.woff2',
+	'/static/fonts/inter-700.woff2',
+	'/static/images/hero-bg.webp',
+	'/static/images/author-bg.webp',
+	'/static/images/author.webp',
+	'/static/js/vendor/gsap.min.js',
+	'/static/js/vendor/ScrollTrigger.min.js'
 ];
 self.addEventListener('install', (event) => {
 	event.waitUntil(
@@ -16,6 +18,16 @@ self.addEventListener('install', (event) => {
 		.open(CACHE_NAME)
 		.then((cache) => {
 			return cache.addAll(urlsToCache);
+		})
+	);
+});
+// Drop the files cached for the previous design
+self.addEventListener('activate', (event) => {
+	event.waitUntil(
+		caches
+		.keys()
+		.then((keys) => {
+			return Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));
 		})
 	);
 });
