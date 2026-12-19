@@ -90,7 +90,9 @@ python manage.py runserver   # http://127.0.0.1:8000
 
 Add categories, tags and articles at `/admin/`.
 
-The database and the `media/` folder are not in the repository. Article thumbnails are loaded from `/media/<thumbnail_image_name>.webp`, with `.jpg` as the fallback. On PythonAnywhere the web server serves that folder; the development server does not.
+Article thumbnails need no image files: the page draws `thumbnail_image_name` as a title, so `django` becomes **DJANGO**. Only the preview image for social networks is loaded from `/media/<thumbnail_image_name>.jpg`.
+
+The database and the `media/` folder are not in the repository. On PythonAnywhere the web server serves `media/`; the development server does not.
 
 ## Project structure
 

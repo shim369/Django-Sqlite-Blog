@@ -90,7 +90,9 @@ python manage.py runserver   # http://127.0.0.1:8000
 
 カテゴリー・タグ・記事は `/admin/` から追加します。
 
-データベースと `media/` フォルダはリポジトリに含まれていません。記事のサムネイルは `/media/<thumbnail_image_name>.webp` から読み込み、使えない場合は `.jpg` を表示します。PythonAnywhere では Web サーバーがこのフォルダを配信しますが、開発サーバーは配信しません。
+記事のサムネイルに画像ファイルは不要です。`thumbnail_image_name` の文字をそのまま描くので、`django` なら **DJANGO** と表示されます。SNS 用のプレビュー画像だけは `/media/<thumbnail_image_name>.jpg` を使います。
+
+データベースと `media/` フォルダはリポジトリに含まれていません。PythonAnywhere では Web サーバーが `media/` を配信しますが、開発サーバーは配信しません。
 
 ## ファイル構成
 
